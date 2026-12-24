@@ -109,7 +109,7 @@
   /* Segmented Tabs */
   .tabs {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     background: #e9edf3;
     padding: 4px;
     border-radius: 16px;
@@ -119,10 +119,11 @@
   .tab {
     border: none;
     background: transparent;
-    padding: 9px 4px;
+    padding: 9px 2px;
     border-radius: 12px;
-    font-size: 13px;
+    font-size: 11.5px;
     font-weight: 600;
+    letter-spacing: -0.35px;
     color: #4b5563;
     cursor: pointer;
     transition: all 0.18s ease;
@@ -434,6 +435,31 @@
     cursor: pointer;
     font-size: 14px;
   }
+  /* Market */
+  .market .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .market .kpi { padding: 10px 10px; }
+  .market .kpi-val { font-size: 17px; margin-bottom: 2px; }
+  .market .kpi-label { font-size: 10.5px; }
+  .kpi-sub { font-size: 10.5px; font-weight: 700; margin-top: 3px; }
+  .market-h { font-size: 14px; font-weight: 800; letter-spacing: -0.3px; margin: 18px 0 4px; }
+  .market-sub { font-size: 11.5px; color: var(--muted); margin: 0 0 10px; line-height: 1.45; }
+  .market .list { gap: 6px; }
+  .market .list-item { padding: 9px 12px; }
+  .market .list-item strong { font-size: 12.5px; }
+  .m-group { display: inline-block; font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 999px; margin: 10px 0 7px; }
+  .m-group.strong { background: var(--green-soft); color: #047857; }
+  .m-group.weak { background: #eef2ff; color: #3730a3; }
+  .m-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
+  .pct { font-size: 11.5px; font-weight: 800; padding: 4px 8px; border-radius: 999px; white-space: nowrap; background: #fef2f2; }
+  .pct.down { background: #eff6ff; }
+  .up { color: #dc2626; }
+  .down { color: #2563eb; }
+  .levels { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+  .lvl { font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; background: #eef2f7; color: #374151; }
+  .lvl.entry { background: #e0e7ff; color: #3730a3; }
+  .lvl.target { background: var(--green-soft); color: #047857; }
+  .lvl.stop { background: var(--pink-soft); color: #be185d; }
+  .market-note { font-size: 11px; color: var(--muted); line-height: 1.5; margin: 16px 0 0; padding-top: 12px; border-top: 1px dashed var(--border); }
   .hidden { display: none !important; }
 </style>
 </head>
@@ -445,7 +471,7 @@
       <div class="logo">C.</div>
       <div>
         <div class="brand-title">Cherry Office</div>
-        <div class="brand-sub">체리 본부 · 4개 파트 가동 중</div>
+        <div class="brand-sub">체리 본부 · 5개 파트 가동 중</div>
       </div>
     </div>
     <div class="live-badge"><span class="live-dot"></span>LIVE</div>
@@ -457,6 +483,7 @@
     <button class="tab" data-tab="survey">설문실</button>
     <button class="tab" data-tab="lotto">로또실</button>
     <button class="tab" data-tab="travel">여행·체험</button>
+    <button class="tab" data-tab="market">📈 시장</button>
     <button class="tab" data-tab="memo">메모</button>
   </nav>
 
@@ -464,7 +491,7 @@
   <section id="officeSection">
     <div class="card">
       <span class="badge-pill">Workspace</span>
-      <h1 class="hero-title">4개 파트가 대기 중이에요</h1>
+      <h1 class="hero-title">5개 파트가 대기 중이에요</h1>
       <p class="hero-desc">공간이나 파트를 탭하면 최근 진행 현황을 바로 볼 수 있어요.</p>
     </div>
 
@@ -473,7 +500,7 @@
         <span class="toggle-switch"><span class="toggle-knob"></span></span>
         <span id="motionLabel">모션 ON</span>
       </button>
-      <span class="info-chip">가동 4파트</span>
+      <span class="info-chip">가동 5파트</span>
       <span class="info-chip">Lv.3 체리</span>
     </div>
 
@@ -504,6 +531,11 @@
         <button class="pin" style="left:66%; top:58%;" data-room="travel">
           <span class="pin-dot amber"></span>체험·여행
           <span class="pin-tooltip">후보 · 마일리지</span>
+        </button>
+
+        <button class="pin" style="left:76%; top:27%;" data-room="market">
+          <span class="pin-dot amber"></span>시장·지수
+          <span class="pin-tooltip">주식 · 코인</span>
         </button>
 
         <button class="pin" style="left:80%; top:46%;" data-room="memo">
@@ -555,12 +587,13 @@
       title: "지휘실 · 체리 본부",
       sub: "아침 브리핑 매일 06:41 · 정기 루틴 정상 가동 중",
       kpis: [
-        { val: "2", cls: "green", label: "가동 루틴" },
+        { val: "3", cls: "green", label: "가동 루틴" },
         { val: "1", cls: "", label: "일시중지" },
         { val: "LIVE", cls: "pink", label: "본부 상태" }
       ],
       items: [
         { title: "아침 브리핑 (날씨·전시·화장품 딜)", meta: "매일 06:41 자동 실행", tag: "가동중", tagCls: "green" },
+        { title: "주식·코인 시황 보고", meta: "매일 08:30 자동 실행", tag: "가동중", tagCls: "green" },
         { title: "공공기관 기프티콘 설문 자동 응모", meta: "매일 11:30 자동 실행", tag: "가동중", tagCls: "green" },
         { title: "로또 6/45 매주 토요일 정기 구매", meta: "매주 토 08:30 자동 실행", tag: "가동중", tagCls: "green" }
       ]
@@ -593,11 +626,56 @@
         { title: "친구 요청 2건", meta: "수락 대기", tag: "대기", tagCls: "" }
       ]
     },
+    market: {
+      title: "시장 · 주식 & 코인",
+      sub: "공개 시세 · 지수 · 기술적 지표 스냅샷",
+      isMarket: true
+    },
     memo: {
       title: "라운지 · 빠른 메모",
       sub: "브라우저에 자동 저장되는 개인 메모 공간이에요",
       isMemo: true
     }
+  };
+
+  // 공개 시세 · 지수 · 기술적 지표만 담는 시장 스냅샷 (2026-12-25 기준)
+  const MARKET = {
+    asOf: "2026-12-25",
+    indices: [
+      { name: "코스피", val: "5,246.43", chg: "+0.44%", dir: "up" },
+      { name: "코스닥", val: "737.23", chg: "−0.45%", dir: "down" },
+      { name: "나스닥", val: "25,187.15", chg: "", dir: "" },
+      { name: "S&P 500", val: "7,430.93", chg: "", dir: "" }
+    ],
+    macro: [
+      { name: "VIX", val: "14.82", note: "변동성 지수 · 안정 구간", tag: "안정", tagCls: "green" },
+      { name: "달러인덱스", val: "106.06", note: "106 저항 돌파 · 압박 요인", tag: "압박", tagCls: "amber" },
+      { name: "미 10년물", val: "5.028%", note: "미국 장기금리 · 긴축 압박", tag: "긴축", tagCls: "amber" },
+      { name: "원/달러", val: "1,333.2원", note: "원·달러 환율", tag: "환율", tagCls: "" },
+      { name: "코인 공포탐욕", val: "24", note: "공포탐욕지수 · 극단공포 구간", tag: "극단공포", tagCls: "pink" }
+    ],
+    stocks: [
+      { name: "현대모비스", price: "460,500원", chg: "+3.60%", dir: "up", rsi: "RSI 72.6", zone: "strong" },
+      { name: "LG전자", price: "177,800원", chg: "+5.52%", dir: "up", rsi: "RSI 66.4", zone: "strong" },
+      { name: "대한항공", price: "29,500원", chg: "−1.01%", dir: "down", rsi: "", zone: "strong" },
+      { name: "HMM", price: "23,900원", chg: "−0.62%", dir: "down", rsi: "", zone: "strong" },
+      { name: "SK하이닉스", price: "1,178,000원", chg: "+0.08%", dir: "up", rsi: "", zone: "weak" },
+      { name: "삼성전자", price: "183,700원", chg: "+1.60%", dir: "up", rsi: "", zone: "weak" },
+      { name: "삼성SDI", price: "427,500원", chg: "−0.93%", dir: "down", rsi: "", zone: "weak" },
+      { name: "LG에너지솔루션", price: "338,500원", chg: "−3.15%", dir: "down", rsi: "", zone: "weak" },
+      { name: "현대차", price: "326,500원", chg: "+3.16%", dir: "up", rsi: "", zone: "weak" },
+      { name: "현대차우", price: "162,400원", chg: "+2.65%", dir: "up", rsi: "", zone: "weak" },
+      { name: "두산에너빌리티", price: "54,900원", chg: "−1.79%", dir: "down", rsi: "", zone: "weak" },
+      { name: "이노스페이스", price: "5,120원", chg: "+2.61%", dir: "up", rsi: "", zone: "weak" },
+      { name: "코스모신소재", price: "33,250원", chg: "−0.60%", dir: "down", rsi: "", zone: "weak" }
+    ],
+    coins: [
+      { name: "비트코인", price: "$48,797", chg: "+3.83%", dir: "up", note: "100일선 $69,555 하회", entry: "$43,111", target: "$49,841", stop: "$37,643" },
+      { name: "이더리움", price: "$1,556", chg: "+2.10%", dir: "up", note: "100일선 $2,091 하회", entry: "$1,331", target: "$1,599", stop: "$1,155" },
+      { name: "리플", price: "$0.8004", chg: "+3.33%", dir: "up", note: "RSI 56점", entry: "$0.7299", target: "$0.8216", stop: "$0.6396" },
+      { name: "카이아", price: "$0.0268", chg: "+3.99%", dir: "up", note: "", entry: "$0.0221", target: "$0.0294", stop: "$0.0189" },
+      { name: "코스모스", price: "$0.9482", chg: "−0.46%", dir: "down", note: "RSI 39.5", entry: "$0.8943", target: "$1.0005", stop: "$0.7829" }
+    ]
   };
 
   const defaultMemos = [
@@ -619,12 +697,109 @@
     localStorage.setItem("cherry_office_memos", JSON.stringify(memos));
   }
 
+  function stockRow(s) {
+    return `
+      <div class="list-item">
+        <div>
+          <strong>${s.name}</strong>
+          <span class="meta">${s.price}${s.rsi ? " · " + s.rsi : ""}</span>
+        </div>
+        <div class="m-right">
+          <span class="pct ${s.dir}">${s.chg}</span>
+          <span class="tag ${s.zone === "strong" ? "green" : "amber"}">${s.zone === "strong" ? "100일선 상회" : "100일선 하회"}</span>
+        </div>
+      </div>`;
+  }
+
+  function renderMarket() {
+    const m = MARKET;
+    const macro = m.macro.map(x => `
+      <div class="list-item">
+        <div>
+          <strong>${x.name} ${x.val}</strong>
+          <span class="meta">${x.note}</span>
+        </div>
+        <span class="tag ${x.tagCls}">${x.tag}</span>
+      </div>`).join("");
+    const strong = m.stocks.filter(s => s.zone === "strong").map(stockRow).join("");
+    const weak = m.stocks.filter(s => s.zone === "weak").map(stockRow).join("");
+    const coins = m.coins.map(c => `
+      <div class="list-item">
+        <div style="flex:1; min-width:0;">
+          <strong>${c.name}</strong>
+          <span class="meta">${c.price}${c.note ? " · " + c.note : ""}</span>
+          <div class="levels">
+            <span class="lvl entry">진입 ${c.entry}</span>
+            <span class="lvl target">목표 ${c.target}</span>
+            <span class="lvl stop">손절 ${c.stop}</span>
+          </div>
+        </div>
+        <span class="pct ${c.dir}">${c.chg}</span>
+      </div>`).join("");
+
+    detailCard.innerHTML = `
+      <div class="market">
+        <div class="detail-head">
+          <div>
+            <span class="badge-pill">Market Snapshot · ${m.asOf}</span>
+            <h2 class="detail-title">📈 시장 · 주식 &amp; 코인</h2>
+            <p class="detail-sub">공개 시세 · 지수 · 기술적 지표 스냅샷이에요</p>
+          </div>
+          <button class="close-btn" id="resetBtn" title="지휘실 보기">✕</button>
+        </div>
+
+        <h3 class="market-h">🧭 거시 방어 프레임 &amp; 주요 지수</h3>
+        <p class="market-sub">금리 · 달러 · 변동성 · 심리 지표를 함께 보는 방어적 시각</p>
+        <div class="kpi-grid">
+          ${m.indices.map(k => `
+            <div class="kpi">
+              <div class="kpi-val ${k.dir}">${k.val}</div>
+              <div class="kpi-label">${k.name}</div>
+              ${k.chg ? `<div class="kpi-sub ${k.dir}">${k.chg}</div>` : ""}
+            </div>`).join("")}
+        </div>
+        <div class="list">${macro}</div>
+
+        <h3 class="market-h">📊 관심 주식 13종목</h3>
+        <p class="market-sub">공개 시세 · 100일선 기준 추세 구분 · RSI는 표기된 종목만</p>
+        <div class="m-group strong">▲ 강세 · 100일선 상회</div>
+        <div class="list">${strong}</div>
+        <div class="m-group weak">▼ 약세 · 100일선 하회</div>
+        <div class="list">${weak}</div>
+
+        <h3 class="market-h">🪙 관심 코인 5종목</h3>
+        <p class="market-sub">공개 시세 · 진입 / 목표 / 손절은 참고용 가격대</p>
+        <div class="list">${coins}</div>
+
+        <h3 class="market-h">⏰ 정기 루틴</h3>
+        <div class="list">
+          <div class="list-item">
+            <div>
+              <strong>매일 08:30 시황 보고</strong>
+              <span class="meta">주요 지수 · 환율 · VIX · 공포탐욕 + 관심 종목·코인 스냅샷 자동 연동</span>
+            </div>
+            <span class="tag green">가동중</span>
+          </div>
+        </div>
+
+        <p class="market-note">※ ${m.asOf} 기준 공개 시세 스냅샷이며, 투자 권유가 아니에요.</p>
+      </div>
+    `;
+    const reset = document.getElementById("resetBtn");
+    if (reset) reset.addEventListener("click", () => renderDetail("command"));
+  }
+
   function renderDetail(roomKey) {
     currentRoom = roomKey;
     const data = ROOMS[roomKey];
     document.querySelectorAll(".pin").forEach(p => {
       p.classList.toggle("active", p.dataset.room === roomKey);
     });
+
+    if (data.isMarket) {
+      renderMarket();
+      return;
+    }
 
     if (data.isMemo) {
       detailCard.innerHTML = `
