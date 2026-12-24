@@ -269,7 +269,7 @@
     padding: 3px 6px;
     border-radius: 999px;
     font-size: 10px;
-    font-size: clamp(7.5px, calc(3.7cqw - 2.66px), 10px);
+    font-size: clamp(7px, calc(3.7cqw - 2.66px), 11px);
     line-height: 1.15;
     font-weight: 700;
     letter-spacing: -0.3px;
@@ -323,7 +323,9 @@
   .pin.active .pin-tooltip {
     display: block;
   }
-  /* 아래쪽 핀 옆 공간이 좁은 두 핀은 말풍선을 위로 띄운다 */
+  /* 아래쪽 핀 옆 공간이 좁은 핀들은 말풍선을 위로 띄운다 */
+  .pin[data-room="meeting"] .pin-tooltip,
+  .pin[data-room="command"] .pin-tooltip,
   .pin[data-room="survey"] .pin-tooltip,
   .pin[data-room="travel"] .pin-tooltip {
     top: auto;
@@ -482,12 +484,13 @@
   .lvl.stop { background: var(--pink-soft); color: #be185d; }
   .market-note { font-size: 11px; color: var(--muted); line-height: 1.5; margin: 16px 0 0; padding-top: 12px; border-top: 1px dashed var(--border); }
   /* 좁은 화면(모바일)에서도 7개 핀이 겹치지 않도록 미세 조정 */
-  @container (max-width: 559.98px) {
+  @container (max-width: 539.98px) {
     .pin[data-room="survey"] { left: 39.8%; }
     .pin[data-room="travel"] { left: 60.2%; }
-    .pin[data-room="lotto"]  { top: 76.5%; }
+    .pin[data-room="lotto"]  { top: 77%; }
+    .pin[data-room="travel"] .pin-tooltip { bottom: calc(100% + 10px); }
   }
-  @container (min-width: 560px) {
+  @container (min-width: 540px) {
     .pin { font-size: 12.5px; line-height: 1.2; padding: 5px 11px; gap: 5px; letter-spacing: -0.2px; }
     .pin-dot { width: 7px; height: 7px; }
     .pin-tooltip { font-size: 11.5px; padding: 5px 11px; }
