@@ -729,9 +729,10 @@
     }
   };
 
-  // 공개 시세 · 지수 · 기술적 지표만 담는 시장 스냅샷 (2026-12-25 기준)
+  // 공개 시세 · 지수 · 기술적 지표만 담는 시장 스냅샷 (2026-12-25 20:44 KST 기준 · 코인은 환율 1,333.5원/USD로 원화 환산)
   const MARKET = {
-    asOf: "2026-12-25",
+    asOf: "2026-12-25 20:44 KST",
+    fxUsdKrw: 1333.5,
     indices: [
       { name: "코스피", val: "5,246.43", chg: "+0.44%", dir: "up" },
       { name: "코스닥", val: "737.23", chg: "−0.45%", dir: "down" },
@@ -742,7 +743,8 @@
       { name: "VIX", val: "14.82", note: "변동성 지수 · 안정 구간", tag: "안정", tagCls: "green" },
       { name: "달러인덱스", val: "106.06", note: "106 저항 돌파 · 압박 요인", tag: "압박", tagCls: "amber" },
       { name: "미 10년물", val: "5.028%", note: "미국 장기금리 · 긴축 압박", tag: "긴축", tagCls: "amber" },
-      { name: "원/달러", val: "1,333.2원", note: "원·달러 환율", tag: "환율", tagCls: "" },
+      { name: "원/달러", val: "1,333.5원", note: "원·달러 환율 · 코인 원화 환산 기준", tag: "환율", tagCls: "" },
+      { name: "비트코인", val: "67,079,000원", note: "BTC 원화 환산 · 환율 1,333.5원/USD", tag: "코인", tagCls: "" },
       { name: "코인 공포탐욕", val: "24", note: "공포탐욕지수 · 극단공포 구간", tag: "극단공포", tagCls: "pink" }
     ],
     stocks: [
@@ -761,11 +763,11 @@
       { name: "코스모신소재", price: "33,250원", chg: "−0.60%", dir: "down", rsi: "", zone: "weak" }
     ],
     coins: [
-      { name: "비트코인", price: "$48,797", chg: "+3.83%", dir: "up", note: "100일선 $69,555 하회", entry: "$43,111", target: "$49,841", stop: "$37,643" },
-      { name: "이더리움", price: "$1,556", chg: "+2.10%", dir: "up", note: "100일선 $2,091 하회", entry: "$1,331", target: "$1,599", stop: "$1,155" },
-      { name: "리플", price: "$0.8004", chg: "+3.33%", dir: "up", note: "RSI 56점", entry: "$0.7299", target: "$0.8216", stop: "$0.6396" },
-      { name: "카이아", price: "$0.0268", chg: "+3.99%", dir: "up", note: "", entry: "$0.0221", target: "$0.0294", stop: "$0.0189" },
-      { name: "코스모스", price: "$0.9482", chg: "−0.46%", dir: "down", note: "RSI 39.5", entry: "$0.8943", target: "$1.0005", stop: "$0.7829" }
+      { name: "비트코인", price: "67,079,000원", chg: "+2.27%", dir: "up", note: "100일선 92,413,000원 하회", entry: "57,951,000원", target: "68,421,000원", stop: "50,621,000원" },
+      { name: "이더리움", price: "2,143,000원", chg: "+3.03%", dir: "up", note: "100일선 2,778,000원 하회", entry: "1,794,000원", target: "2,186,000원", stop: "1,556,000원" },
+      { name: "리플", price: "1,103원", chg: "+1.86%", dir: "up", note: "RSI 51.3 · 100일선 1,516원 하회", entry: "974원", target: "1,125원", stop: "854원" },
+      { name: "카이아", price: "36.3원", chg: "+1.65%", dir: "up", note: "100일선 43.6원 하회", entry: "29.7원", target: "39.2원", stop: "25.5원" },
+      { name: "코스모스", price: "1,294원", chg: "+1.57%", dir: "up", note: "RSI 42.7 · 100일선 1,897원 하회", entry: "1,193원", target: "1,334원", stop: "1,045원" }
     ]
   };
 
@@ -859,7 +861,7 @@
         <div class="list">${weak}</div>
 
         <h3 class="market-h">🪙 관심 코인 5종목</h3>
-        <p class="market-sub">공개 시세 · 진입 / 목표 / 손절은 참고용 가격대</p>
+        <p class="market-sub">공개 시세 · 진입 / 목표 / 손절은 참고용 가격대 · 환율 ${m.fxUsdKrw}원/USD 적용(원화 환산)</p>
         <div class="list">${coins}</div>
 
         <h3 class="market-h">⏰ 정기 루틴</h3>
@@ -873,7 +875,7 @@
           </div>
         </div>
 
-        <p class="market-note">※ ${m.asOf} 기준 공개 시세 스냅샷이며, 투자 권유가 아니에요.</p>
+        <p class="market-note">※ ${m.asOf} 기준 공개 시세 스냅샷(Yahoo Finance)이며, 코인 가격은 환율 ${m.fxUsdKrw}원/USD로 원화 환산했어요. 투자 권유가 아니에요.</p>
       </div>
     `;
     const reset = document.getElementById("resetBtn");
